@@ -1,0 +1,38 @@
+services:
+  bastion:
+    image: ubuntu:24.04
+    container_name: bastion-host
+    hostname: bastion
+    command: sleep infinity 
+    stdin_open: true
+    tty: true
+    networks:
+      - backend
+      - frontend
+  ubuntu:
+    image: ubuntu:24.04
+    container_name: ubuntu-server
+    hostname: ubuntu
+    command: sleep infinity
+    stdin_open: true
+    tty: true
+    networks: 
+      - frontend
+  rockey:
+    image: rockylinux:9
+    container_name: rocky
+    hostname: rocky-server
+    command: sleep infinity
+    stdin_open: true
+    tty: true
+    networks:
+      - backend
+
+
+networks:
+  backend:
+    driver: bridge
+    internal: true
+  frontend:
+    driver: bridge
+  

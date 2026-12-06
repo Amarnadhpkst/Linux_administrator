@@ -1,0 +1,9 @@
+.vhdx# Docker Desktop / WSL disks
+DockerDesktopWSL/
+
+# VHD/VHDX files
+*.vhd
+*.vhdx
+
+# Docker data
+docker_data/
